@@ -38,7 +38,16 @@ The site references these exact local files in the header, hero portrait, and fo
 
 ### Browser tab icon (favicon)
 
-The browser tab icon is configured in `index.html` to use `public/pratik-mahato-logo.png` directly. The original uploaded logo file is included unchanged. After deployment, hard-refresh the site or clear the browser cache if the old globe icon remains.
+The original logo is 6945×6945 px (about 800 KB), far larger than anything the site displays, so the pages use small resized copies made from it (the original file stays in `public/` unchanged):
+- `favicon-32.png` — browser tab icon
+- `apple-touch-icon.png` — 180 px home-screen icon
+- `pratik-mahato-logo-192.png` — header, footer and 404 page logo, and large tab icon
+
+If you replace the logo, regenerate these three files from it. After deployment, hard-refresh the site or clear the browser cache if an old icon remains.
+
+### Light and dark theme
+
+`public/theme-init.js` runs before the page draws. It uses the visitor's saved choice, or their system light/dark setting if they have never pressed the theme button, so the page never flashes the wrong theme. It is a separate file (not inline) so it passes the site's Content-Security-Policy.
 
 
 ## SEO and security additions
@@ -46,7 +55,7 @@ The browser tab icon is configured in `index.html` to use `public/pratik-mahato-
 The `public/` folder contains files that Vite copies to the deployed site root:
 - `robots.txt` and `sitemap.xml`
 - `_headers` for Cloudflare Pages security headers and asset caching
-- `404.html` for a branded not-found page
+- `404.html` for a branded not-found page (Cloudflare Pages serves it automatically for unknown paths, so no `_redirects` rule is needed)
 
 The homepage includes a canonical URL, title/description, Open Graph and Twitter metadata, and Person JSON-LD structured data. It also includes a no-JavaScript content fallback. This remains a client-rendered React/Vite site, not full server-side rendering or static prerendering; Google can render JavaScript, but a prerender/SSR step can further improve support for crawlers that do not execute JavaScript.
 

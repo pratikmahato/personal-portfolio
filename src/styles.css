@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root{font-family:'DM Sans',sans-serif;color:#f4f5ef;background:#10120f;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--bg:#10120f;--panel:#171a15;--text:#f4f5ef;--muted:#b4b9ad;--lime:#c7f36b;--line:#30352c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -178,4 +176,15 @@ body, .site { transition:background-color .25s ease, color .25s ease; }
 :root[data-theme="light"] .footer-brand,
 :root[data-theme="light"] .header nav a {
   color: #000000;
+}
+
+
+/* Layout fixes: odd last skill card fills its row; roomier small-phone header */
+@media(min-width:651px){
+  .skill:last-child:nth-child(3n+1){grid-column:1/-1}
+  .skill:last-child:nth-child(3n+2){grid-column:span 2}
+}
+@media(max-width:480px){
+  .nav-contact{display:none}
+  .theme-toggle{margin-left:auto}
 }

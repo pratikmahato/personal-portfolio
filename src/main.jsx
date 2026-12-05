@@ -30,7 +30,7 @@ function Header({ theme, onToggleTheme }) {
   const closeMenu = () => setMenuOpen(false)
   return <header className="header">
     <a className="brand" href="#home" aria-label="Pratik Mahato home" onClick={closeMenu}>
-      <img src="/pratik-mahato-logo.png" alt="Pratik Mahato logo" />
+      <img src="/pratik-mahato-logo-192.png" alt="Pratik Mahato logo" />
       <span>PRATIK MAHATO</span>
     </a>
     <nav id="mobile-navigation" className={menuOpen ? 'mobile-open' : ''} aria-label="Main navigation">
@@ -46,18 +46,19 @@ function Header({ theme, onToggleTheme }) {
   </header>
 }
 function App() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('portfolio-theme') || 'dark' }
-    catch { return 'dark' }
-  })
+  // theme-init.js has already set data-theme from the saved choice or the system setting.
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#10120f' : '#f6f7f2')
-    try { localStorage.setItem('portfolio-theme', theme) } catch {}
   }, [theme])
 
-  const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
+  const toggleTheme = () => setTheme(current => {
+    const next = current === 'dark' ? 'light' : 'dark'
+    try { localStorage.setItem('portfolio-theme', next) } catch {}
+    return next
+  })
 
   return <div className="site" id="home">
     <Header theme={theme} onToggleTheme={toggleTheme} />
@@ -131,7 +132,7 @@ function App() {
         <div className="contact-socials">{socials.map(({name, href, Icon}) => <a key={name} href={href} target="_blank" rel="noreferrer"><Icon size={18}/>{name}<ArrowUpRight size={14}/></a>)}</div>
       </section>
     </main>
-    <footer className="footer container"><a href="#home" className="footer-brand"><img src="/pratik-mahato-logo.png" alt=""/> PRATIK MAHATO</a><span>© {new Date().getFullYear()} Pratik Mahato</span><a href="#home">Back to top ↑</a></footer>
+    <footer className="footer container"><a href="#home" className="footer-brand"><img src="/pratik-mahato-logo-192.png" alt=""/> PRATIK MAHATO</a><span>© {new Date().getFullYear()} Pratik Mahato</span><a href="#home">Back to top ↑</a></footer>
   </div>
 }
 

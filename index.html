@@ -3,11 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10110f" />
-    <!-- Browser tab favicon: uses the original uploaded logo from /public, unchanged. -->
-    <link rel="icon" type="image/png" sizes="6945x6945" href="/pratik-mahato-logo.png?v=2" />
-    <link rel="shortcut icon" type="image/png" href="/pratik-mahato-logo.png?v=2" />
-    <link rel="apple-touch-icon" href="/pratik-mahato-logo.png?v=2" />
+    <meta name="theme-color" content="#10120f" />
+    <!-- Applies the saved or system theme before the page draws, to avoid a flash of the wrong theme. -->
+    <script src="/theme-init.js"></script>
+    <!-- Browser tab icons: small resized copies of the original logo in /public. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pratik-mahato-logo-192.png?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <meta name="description" content="Pratik Mahato is an IT professional in Bharatpur, Chitwan, Nepal, with interests in IT support, networking, web development, graphic design and digital technology." />
     <link rel="canonical" href="https://pratikmahato.com.np/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -53,7 +55,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
